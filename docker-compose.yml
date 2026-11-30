@@ -488,7 +488,7 @@ services:
       - educonnect-network
 
   grafana:
-    image: grafana/grafana:12.1.1
+    image: grafana/grafana:12.4.16
     restart: unless-stopped
     profiles: ["observability"]
     environment:
