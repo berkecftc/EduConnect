@@ -262,6 +262,17 @@
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <!-- Önbellekteki test bağlamları duraklatılmasın: yeniden başlatılan bağlamda
+                             RabbitMQ dinleyicileri "A stopped container should not have consumers" ile düşüyor. -->
+                        <spring.test.context.cache.pause>never</spring.test.context.cache.pause>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
