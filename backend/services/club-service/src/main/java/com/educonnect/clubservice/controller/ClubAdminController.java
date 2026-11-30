@@ -87,7 +87,7 @@ public class ClubAdminController {
             @RequestHeader(value = "X-Authenticated-User-Id", required = false) String userId) {
 
         log.info("Archiving club: {}, requested by admin: {}, reason: {}",
-            clubId, userId, reason);
+            clubId, LogValues.safe(userId), LogValues.safe(reason));
 
         UUID adminId = userId != null ? UUID.fromString(userId) : null;
         clubLifecycleService.deleteClub(clubId, reason, adminId);

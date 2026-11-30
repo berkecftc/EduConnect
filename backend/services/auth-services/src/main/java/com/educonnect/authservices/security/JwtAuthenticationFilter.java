@@ -1,6 +1,7 @@
 package com.educonnect.authservices.security;
 
 import com.educonnect.authservices.service.JWTService;
+import com.educonnect.common.web.LogValues;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -81,7 +82,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception ex) {
-            log.debug("JWT validation failed for path {}: {}", path, ex.getMessage());
+            log.debug("JWT validation failed for path {}: {}", LogValues.safe(path), LogValues.safe(ex.getMessage()));
             // Devam et; SecurityChain erişimi reddederse 401 döner
         }
 
