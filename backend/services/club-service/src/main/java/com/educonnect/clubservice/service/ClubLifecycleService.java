@@ -170,7 +170,7 @@ public class ClubLifecycleService {
                 .orElseThrow(() -> new NotFoundException("CLUB_NOT_FOUND", "Club not found with id: " + clubId));
 
         log.info("Archiving club: {} (ID: {}), reason: {}, by admin: {}",
-            club.getName(), clubId, reason, adminId);
+            LogValues.safe(club.getName()), clubId, LogValues.safe(reason), adminId);
 
         ArchivedClub archivedClub = new ArchivedClub(
             club.getId(),
