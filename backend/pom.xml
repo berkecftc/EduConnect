@@ -59,7 +59,7 @@
         <jjwt.version>0.13.0</jjwt.version>
         <spring-ai.version>2.0.2</spring-ai.version>
         <springdoc.version>3.0.3</springdoc.version>
-        <bouncycastle.version>1.86</bouncycastle.version>
+        <bouncycastle.version>1.87</bouncycastle.version>
         <httpclient4.version>4.5.14</httpclient4.version>
 
         <tomcat.version>11.0.26</tomcat.version>
