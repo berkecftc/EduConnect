@@ -37,7 +37,7 @@ x-health: &health
 services:
   # PostgreSQL veritabanı servisi
   postgres:
-    image: postgres:14.24-trixie
+    image: postgres:14.25-trixie
     container_name: educonnect-postgres
     restart: unless-stopped
     environment:
