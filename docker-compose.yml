@@ -150,7 +150,7 @@ services:
       - educonnect-network
 
   ollama:
-    image: ollama/ollama:0.34.3
+    image: ollama/ollama:0.40.20
     container_name: ollama
     restart: unless-stopped
     mem_limit: ${OLLAMA_MEM_LIMIT:-8g}
@@ -170,7 +170,7 @@ services:
       - educonnect-network
 
   ollama-models:
-    image: ollama/ollama:0.34.3
+    image: ollama/ollama:0.40.20
     restart: "no"
     entrypoint: ["/bin/sh", "-c", "for m in $$OLLAMA_PULL_MODELS; do ollama show \"$$m\" > /dev/null 2>&1 && echo \"model $$m present\" && continue; ollama pull \"$$m\" || exit 1; done"]
     environment:
