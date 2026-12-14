@@ -457,7 +457,7 @@ services:
       - educonnect-network
 
   tempo:
-    image: grafana/tempo:2.10.10
+    image: grafana/tempo:2.10.11
     restart: unless-stopped
     profiles: ["observability"]
     command: ["-config.file=/etc/tempo/tempo.yml"]
